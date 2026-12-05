@@ -826,7 +826,7 @@ html.figma .vista__stage{overflow-x:auto}
 .arc__ring{transform-box:fill-box;transform-origin:center}
 html.figma .arc__base{stroke-dashoffset:0}html.figma .arc__end{opacity:1}
 /* gate conversion panel */
-.gate__cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:30px 64px;align-items:end;width:min(1240px,calc(100% - 2 * var(--gut)))}
+.gate__cta{display:grid;grid-template-columns:minmax(0,560px) minmax(0,520px);justify-content:space-between;gap:30px 64px;align-items:end;width:calc(100% - 2 * var(--gut))}
 .gate__copy{display:flex;flex-direction:column;gap:18px}
 .gate__copy .eyebrow{margin:0}
 .gate__copy h2{color:var(--ivory-hi);font-size:48px;margin:0}
