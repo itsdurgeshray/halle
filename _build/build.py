@@ -32,9 +32,21 @@ for i, (lat, c, l, w, h) in enumerate(books):
         f'<span class="vol__roman gilt">{roman[i]}</span></span></span></button>')
 page = page.replace('<!--BOOKS-->', ''.join(out))
 page = re.sub(r'\s*<p class="(?:portal__)?eyebrow[^"]*"[^>]*>.*?</p>', '', page, flags=re.S)  # no eyebrows
-open(f'{P}/index.html', 'w').write(page)
+import hashlib
+def _imgv(m):
+    f = f'{P}/assets/img/' + m.group(2)
+    try: v = hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]
+    except OSError: return m.group(0)
+    return m.group(1) + m.group(2) + '?v=' + v
+IMGRE = r'(img/)([A-Za-z0-9_.-]+\.(?:jpg|png|webp))(?:\?v=[0-9a-f]+)?'
 css = open(f'{S}/base.css').read() + open(f'{S}/sections.css').read()
+css = re.sub(IMGRE, _imgv, css)
 open(f'{P}/assets/site.css', 'w').write(css)
+page = re.sub(IMGRE, _imgv, page)  # image cache-bust
+for name, body in [('site.css', css), ('site.js', open(f'{P}/assets/site.js').read())]:
+    v = hashlib.md5(body.encode()).hexdigest()[:8]
+    page = re.sub(r'assets/' + re.escape(name) + r'(\?v=[0-9a-f]+)?"', f'assets/{name}?v={v}"', page)  # cache-bust
+open(f'{P}/index.html', 'w').write(page)
 print('ok', len(page), len(css))
 for ch in ['—', '–']:
     for f in ['index.html', 'assets/site.js', 'assets/site.css']:
