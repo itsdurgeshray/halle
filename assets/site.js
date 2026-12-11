@@ -134,6 +134,7 @@
     'ne.h5': 'Chiral electronics: researchers find a disruptive interlayer in a promising material system',
     'be.eyebrow': 'Your studies', 'be.title': 'Your chapter begins in Halle.', 'be.lede': 'Choose your next step. We will guide you from your first idea to enrolment.',
     'be.r1': 'Browse the programmes', 'be.r2': 'Contact student advisory', 'be.r3': 'Apply online', 'be.cue': 'The door opens',
+    'h1.p': 'Founded in 1694 as a university of the Enlightenment, Halle now asks how democracy and diversity can succeed.', 'h2.p': "Since Dorothea Erxleben became Germany's first woman doctor of medicine here in 1754, Halle has researched the heart, cancer and care.", 'h3.p': 'From the Botanical Garden of 1698 to biodiversity research at the iDiv centre.', 'h4.p': "From the city's salt to the Cluster of Excellence Center for Chiral Electronics.",
     'c1.p': 'Christian Wolff taught here to follow reason alone and was banished from Prussia for it in 1723. Today Enlightenment research asks how democracy and diversity can succeed.', 'c2.p': 'In 1808 the Halle physician Johann Christian Reil coined the word psychiatry. Today University Medicine researches the heart, cancer and care for an ageing society.', 'c3.p': 'What began with medicinal plants in the Hortus medicus now reaches down to the molecule: from biodiversity research at iDiv to proteins and polymers.', 'c4.p': 'Halle lived from salt and collected crystals from all over the world. Today the Center for Chiral Electronics develops materials for electronics that need almost no energy.',
     'ch.k1': 'Chapter I', 'ch.k2': 'Chapter II', 'ch.k3': 'Chapter III', 'ch.k4': 'Chapter IV', 'ch.now': 'today', 'ch.then': 'Then', 'ch.today': 'Now', 'ch.more': 'Research at the university', 'c1.then': 'Christian Wolff teaches in Halle that we should follow reason alone. In 1723 he is banished from Prussia; in 1740 he returns in triumph.', 'c1.now': 'The Centre for the Study of the European Enlightenment asks how democracy, religion and diversity can live together today.', 'c2.then': 'In 1808 the Halle physician Johann Christian Reil coins the word psychiatry and calls for humane treatment of the mentally ill.', 'c2.now': 'University Medicine Halle researches the heart and circulation, cancer and good care for a society that is growing older.', 'c3.then': 'Medicinal plants grow in the Hortus medicus for teaching. From 1936 to 1943 Karl Ziegler works here, later a Nobel laureate in polymer chemistry.', 'c3.now': 'Together with Jena and Leipzig, the university runs the German Centre for Integrative Biodiversity Research iDiv and measures proteins down to the molecule.', 'c4.then': 'For centuries Halle lives from salt, and its scholars collect rocks and crystals from all over the world. From this curiosity grows physics.', 'c4.now': 'In the Cluster of Excellence Center for Chiral Electronics, partners in Berlin and Regensburg develop materials for electronics that use almost no energy.', 'pf1': 'The University of Halle is founded as a reform university of the early Enlightenment.', 'pf2': 'Dorothea Erxleben becomes the first woman in Germany to earn a doctorate in medicine, in Halle.', 'pf3': 'The Botanical Garden is founded, still a place of teaching and research today.', 'pf4': 'Gustav Hertz receives the Nobel Prize in Physics as a professor in Halle.', 'va.lede': 'Four pillars carry this university. Each of them has a story in Halle.', 'vnI': 'Democracy', 'vnII': 'Diversity', 'vnIII': 'Tolerance', 'vnIV': 'Open-mindedness', 'vp1': 'Every year students elect their student council and help decide in the Academic Senate.', 'vb1': 'Elections', 'vk1': 'every year, in every committee', 'vp2': 'In 1729 the Ghanaian-born Anton Wilhelm Amo defends a treatise in Halle on the rights of Africans in Europe.', 'vk2': 'international students', 'vp3': 'Christian Thomasius takes a stand against the witch trials. Soon afterwards Prussia restricts them.', 'vk3': 'Thomasius against the witch craze', 'vp4': 'Exchange across Europe and beyond, with a welcome portal for your first day in Halle.', 'vk4': 'partner universities worldwide', 'ap.salut': 'Dear Admissions Office,', 'ap.a': 'I hereby apply for a place to study', 'ap.lq': 'Subject', 'ap.ph': 'Biology', 'ap.b': 'for a', 'ap.c': 'degree, starting in the', 'ap.lt': 'Semester', 'ap.t1': 'Summer semester 2027', 'ap.t2': 'Winter semester 2027/28', 'ap.t3': 'Summer semester 2028', 'ap.go': 'Begin my application',
     'fo.addr': 'Address', 'fo.l1': 'Degree programmes', 'fo.l3': 'Application and enrolment', 'fo.uni': 'University', 'fo.u1': 'Faculties', 'fo.u3': 'Careers', 'fo.u4': 'Press',
@@ -656,17 +657,16 @@
   /* ------------------------------------------------------------------ VIII. globe photo */
 
 
-  /* pillars rise in turn, photos drift inside the arches */
-  $$('.pillar').forEach(function (p, i) {
-    var arch = $('.pillar__arch', p), img = $('img', p), cap = [$('.pillar__plinth', p), $('figcaption', p)];
-    gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
-    if (FIGMA) return;
-    var d = isMobile() ? 0 : i * .14;
-    gsap.fromTo(arch, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.out', delay: d,
-      scrollTrigger: { trigger: '.pillars', start: 'top 82%', once: true } });
-    gsap.fromTo(cap, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', delay: d + .35,
-      scrollTrigger: { trigger: '.pillars', start: 'top 82%', once: true } });
+  /* colonnade: one arch opens at a time */
+  var cols = $$('.col');
+  function openCol(c) { cols.forEach(function (x) { x.classList.toggle('is-on', x === c); }); }
+  cols.forEach(function (c) {
+    c.addEventListener('mouseenter', function () { if (!isMobile()) openCol(c); });
+    c.addEventListener('focus', function () { openCol(c); });
+    c.addEventListener('click', function () { openCol(c); });
   });
+  if (!FIGMA && cols.length) gsap.fromTo(cols, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', stagger: .12,
+    scrollTrigger: { trigger: '.colonnade', start: 'top 85%', once: true } });
 
   /* application sentence: inputs grow with their words */
   $$('.apply .fld input').forEach(function (inp) {
