@@ -31,6 +31,7 @@ for i, (lat, c, l, w, h) in enumerate(books):
         f'<span class="vol__label"><span class="vol__latin gilt">{lat}</span></span>'
         f'<span class="vol__roman gilt">{roman[i]}</span></span></span></button>')
 page = page.replace('<!--BOOKS-->', ''.join(out))
+page = re.sub(r'\s*<p class="(?:portal__)?eyebrow[^"]*"[^>]*>.*?</p>', '', page, flags=re.S)  # no eyebrows
 open(f'{P}/index.html', 'w').write(page)
 css = open(f'{S}/base.css').read() + open(f'{S}/sections.css').read()
 open(f'{P}/assets/site.css', 'w').write(css)

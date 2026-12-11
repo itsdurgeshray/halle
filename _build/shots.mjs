@@ -6,14 +6,14 @@ const helper = "const g=async(sel,f)=>{const L=document.querySelector(sel);__len
 const port = 9333 + Math.floor(Math.random() * 400);
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
   '--headless=new', `--remote-debugging-port=${port}`, '--no-first-run', '--no-default-browser-check', '--hide-scrollbars',
-  `--user-data-dir=/private/tmp/claude-501/-Users-durgesh-Desktop/8e57a20c-1509-49a9-a79c-f478946d5a77/scratchpad/chrome-prof-${port}`, `--window-size=${cfg.w},${cfg.h}`, 'about:blank'], { stdio: 'ignore' });
+  `--user-data-dir=/private/tmp/claude-501/s/349057978223/scratchpad/chrome-prof-${port}`, `--window-size=${cfg.w},${cfg.h}`, 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let ws; for (let i = 0; i < 50; i++) { try { const r = await fetch(`http://127.0.0.1:${port}/json/list`); const j = await r.json(); const p = j.find(t => t.type === 'page'); if (p) { ws = p.webSocketDebuggerUrl; break; } } catch {} await sleep(200); }
 const sock = new WebSocket(ws); await new Promise(r => sock.onopen = r);
 let id = 0; const pend = {}; const errs = [];
 sock.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } if (m.method === 'Runtime.exceptionThrown') errs.push(m.params.exceptionDetails.exception?.description?.slice(0, 200)); };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; sock.send(JSON.stringify({ id: i, method, params })); });
-await send('Emulation.setDeviceMetricsOverride', { width: cfg.w, height: cfg.h, deviceScaleFactor: 1, mobile: cfg.w < 761 });
+await send('Emulation.setDeviceMetricsOverride', { width: cfg.w, height: cfg.h, deviceScaleFactor: cfg.dpr || 1, mobile: cfg.w < 761 });
 await send('Page.enable'); await send('Runtime.enable');
 await send('Page.navigate', { url: cfg.url || 'http://localhost:5216/?shot=1' });
 await sleep(4000);

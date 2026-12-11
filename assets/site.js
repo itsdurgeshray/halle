@@ -134,6 +134,8 @@
     'ne.h5': 'Chiral electronics: researchers find a disruptive interlayer in a promising material system',
     'be.eyebrow': 'Your studies', 'be.title': 'Your chapter begins in Halle.', 'be.lede': 'Choose your next step. We will guide you from your first idea to enrolment.',
     'be.r1': 'Browse the programmes', 'be.r2': 'Contact student advisory', 'be.r3': 'Apply online', 'be.cue': 'The door opens',
+    'c1.p': 'Christian Wolff taught here to follow reason alone and was banished from Prussia for it in 1723. Today Enlightenment research asks how democracy and diversity can succeed.', 'c2.p': 'In 1808 the Halle physician Johann Christian Reil coined the word psychiatry. Today University Medicine researches the heart, cancer and care for an ageing society.', 'c3.p': 'What began with medicinal plants in the Hortus medicus now reaches down to the molecule: from biodiversity research at iDiv to proteins and polymers.', 'c4.p': 'Halle lived from salt and collected crystals from all over the world. Today the Center for Chiral Electronics develops materials for electronics that need almost no energy.',
+    'ch.k1': 'Chapter I', 'ch.k2': 'Chapter II', 'ch.k3': 'Chapter III', 'ch.k4': 'Chapter IV', 'ch.now': 'today', 'ch.then': 'Then', 'ch.today': 'Now', 'ch.more': 'Research at the university', 'c1.then': 'Christian Wolff teaches in Halle that we should follow reason alone. In 1723 he is banished from Prussia; in 1740 he returns in triumph.', 'c1.now': 'The Centre for the Study of the European Enlightenment asks how democracy, religion and diversity can live together today.', 'c2.then': 'In 1808 the Halle physician Johann Christian Reil coins the word psychiatry and calls for humane treatment of the mentally ill.', 'c2.now': 'University Medicine Halle researches the heart and circulation, cancer and good care for a society that is growing older.', 'c3.then': 'Medicinal plants grow in the Hortus medicus for teaching. From 1936 to 1943 Karl Ziegler works here, later a Nobel laureate in polymer chemistry.', 'c3.now': 'Together with Jena and Leipzig, the university runs the German Centre for Integrative Biodiversity Research iDiv and measures proteins down to the molecule.', 'c4.then': 'For centuries Halle lives from salt, and its scholars collect rocks and crystals from all over the world. From this curiosity grows physics.', 'c4.now': 'In the Cluster of Excellence Center for Chiral Electronics, partners in Berlin and Regensburg develop materials for electronics that use almost no energy.', 'pf1': 'The University of Halle is founded as a reform university of the early Enlightenment.', 'pf2': 'Dorothea Erxleben becomes the first woman in Germany to earn a doctorate in medicine, in Halle.', 'pf3': 'The Botanical Garden is founded, still a place of teaching and research today.', 'pf4': 'Gustav Hertz receives the Nobel Prize in Physics as a professor in Halle.', 'va.lede': 'Four pillars carry this university. Each of them has a story in Halle.', 'vnI': 'Democracy', 'vnII': 'Diversity', 'vnIII': 'Tolerance', 'vnIV': 'Open-mindedness', 'vp1': 'Every year students elect their student council and help decide in the Academic Senate.', 'vb1': 'Elections', 'vk1': 'every year, in every committee', 'vp2': 'In 1729 the Ghanaian-born Anton Wilhelm Amo defends a treatise in Halle on the rights of Africans in Europe.', 'vk2': 'international students', 'vp3': 'Christian Thomasius takes a stand against the witch trials. Soon afterwards Prussia restricts them.', 'vk3': 'Thomasius against the witch craze', 'vp4': 'Exchange across Europe and beyond, with a welcome portal for your first day in Halle.', 'vk4': 'partner universities worldwide', 'ap.salut': 'Dear Admissions Office,', 'ap.a': 'I hereby apply for a place to study', 'ap.lq': 'Subject', 'ap.ph': 'Biology', 'ap.b': 'for a', 'ap.c': 'degree, starting in the', 'ap.lt': 'Semester', 'ap.t1': 'Summer semester 2027', 'ap.t2': 'Winter semester 2027/28', 'ap.t3': 'Summer semester 2028', 'ap.go': 'Begin my application',
     'fo.addr': 'Address', 'fo.l1': 'Degree programmes', 'fo.l3': 'Application and enrolment', 'fo.uni': 'University', 'fo.u1': 'Faculties', 'fo.u3': 'Careers', 'fo.u4': 'Press',
     'fo.follow': 'Follow', 'fo.imp': 'Imprint', 'fo.dsg': 'Privacy', 'fo.bf': 'Accessibility', 'fo.motto': 'Creating knowledge. Since 1502.'
   };
@@ -158,6 +160,7 @@
     shelfLabel(hoverIdx);
     if (reader.classList.contains('is-open')) fillSpread(cur);
     splitStatement();
+    $$('.apply .fld input, .apply .fld select').forEach(function (i) { if (i._fit) i._fit(); });
     if (!init) { sizePortal(); if (window.ScrollTrigger) ScrollTrigger.refresh(); }
   }
   $$('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
@@ -461,10 +464,9 @@
   gsap.timeline({ delay: .15, defaults: { ease: 'expo.out' } })
     .to(intro, { z: 1, duration: 2.4, onUpdate: function () { renderDoor(); } }, 0)
     .to('.portal__title .pw>span', { yPercent: 0, y: 0, duration: 1.6, stagger: .12 }, 0.25)
-    .fromTo('.portal__eyebrow', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1.2 }, 0.6)
     .fromTo('.portal__base', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2 }, 0.8);
   var door = { p: 0 }, aulaWrap = $('.portal__aula');
-  var DOOR = { x0: .4609, x1: .5378, y0: .5856, y1: .8125, ox: .499, oy: .6985 };
+  var DOOR = { x0: .45729, x1: .53802, y0: .57407, y1: .81343, ox: .49766, oy: .6985 };
   var doorsEl = $('.portal__doors'), leafL = $('.pd--l'), leafR = $('.pd--r');
   function renderDoor() {
     var g = stage._g; if (!g) return;
@@ -520,10 +522,10 @@
     .fromTo('.portal__aula', { scale: 1 }, { scale: 1.06, duration: .3, ease: 'none' }, 0.7);
 
   /* ------------------------------------------------------------------ reveals */
-  ['.statement .seal', '.statement__sig', '.chronik .sec-head', '.entry', '.library .sec-head', '.shelf', '.findex li', '.post__intro > *', '.world__text > *', '.foot__word', '.foot__col'].forEach(function (sel) {
+  ['.statement .seal', '.statement__sig', '.chronik .sec-head', '.entry', '.library .sec-head', '.shelf', '.findex li', '.post__intro > *', '.world__text > *', '.world__aside > *', '.foot__word', '.foot__col'].forEach(function (sel) {
     $$(sel).forEach(function (el, i) {
       el.classList.add('rv');
-      gsap.to(el, { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', delay: el.matches('.foot__col, .world__text > *, .findex li, .post__intro > *') ? (i % 4) * .08 : 0,
+      gsap.to(el, { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', delay: el.matches('.foot__col, .world__text > *, .world__aside > *, .findex li, .post__intro > *') ? (i % 4) * .08 : 0,
         scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
   });
@@ -582,33 +584,40 @@
     ScrollTrigger.create({ trigger: post, start: 'top 45%', once: true, onEnter: play });
   })();
 
-  /* ------------------------------------------------------------------ VI. microscope */
-  var plates = $$('.plate'), foci = $$('.foci li'), area = -1;
+  /* ------------------------------------------------------------------ VI. hall of frames */
+  var plates = $$('.hall__item'), hall = $('.micro'), htrack = $('.hall__track'), area = -1;
   function setArea(i) {
     if (i === area) return; area = i;
     plates.forEach(function (p, j) { p.classList.toggle('is-on', j === i); });
-    foci.forEach(function (f, j) { f.classList.toggle('is-on', j === i); });
     var lens = $('.lens', plates[i]);
     if (lens) { lens.classList.add('is-blur'); setTimeout(function () { lens.classList.remove('is-blur'); }, 120); }
   }
+  function hallX(i) { var it = plates[i]; return window.innerWidth / 2 - (it.offsetLeft + it.offsetWidth / 2); }
   mm.add('(min-width: 761px)', function () {
     setArea(0);
-    var SN = [0, 1 / 3, 2 / 3, 1], snapT = null;
-    var st = ScrollTrigger.create({ trigger: '.micro', start: 'top top', end: 'bottom bottom',
-      onUpdate: function (s) { setArea(Math.min(3, Math.round(s.progress * 3))); } });
+    var sizeHall = function () { hall.style.height = (window.innerHeight * 3.4) + 'px'; };
+    sizeHall();
+    var tw = gsap.fromTo(htrack, { x: function () { return hallX(0); } }, { x: function () { return hallX(plates.length - 1); }, ease: 'none',
+      scrollTrigger: { trigger: hall, start: 'top top', end: 'bottom bottom', scrub: .7, invalidateOnRefresh: true, onRefreshInit: sizeHall,
+        onUpdate: function (st) { setArea(Math.min(plates.length - 1, Math.round(st.progress * (plates.length - 1)))); } } });
+    var st = tw.scrollTrigger, SN = [0, 1 / 3, 2 / 3, 1], snapT = null;
     function snap() {
       var y = lenis ? lenis.scroll : window.scrollY;
       if (y <= st.start + 2 || y >= st.end - 2) return;
       var p = (y - st.start) / (st.end - st.start), best = SN.reduce(function (a, c) { return Math.abs(c - p) < Math.abs(a - p) ? c : a; });
       var ty = st.start + best * (st.end - st.start);
-      if (Math.abs(ty - y) > 4) lenis ? lenis.scrollTo(ty, { duration: .8, easing: function (t) { return 1 - Math.pow(1 - t, 3); } }) : window.scrollTo({ top: ty, behavior: 'smooth' });
+      if (Math.abs(ty - y) > 4) lenis ? lenis.scrollTo(ty, { duration: .9, easing: function (t) { return 1 - Math.pow(1 - t, 3); } }) : window.scrollTo({ top: ty, behavior: 'smooth' });
     }
-    var onS = function () { clearTimeout(snapT); snapT = setTimeout(snap, 160); };
+    var onS = function () { clearTimeout(snapT); snapT = setTimeout(snap, 180); };
     var unsub = lenis ? lenis.on('scroll', onS) : (window.addEventListener('scroll', onS, { passive: true }), null);
-    foci.forEach(function (f, i) {
-      f.onclick = function () { var y = st.start + (st.end - st.start) * SN[i]; lenis ? lenis.scrollTo(y, { duration: 1 }) : window.scrollTo({ top: y, behavior: 'smooth' }); };
+    plates.forEach(function (p, i) {
+      p.onclick = function () { if (i === area) return; var y = st.start + (st.end - st.start) * SN[i]; lenis ? lenis.scrollTo(y, { duration: 1.1 }) : window.scrollTo({ top: y, behavior: 'smooth' }); };
     });
-    return function () { if (typeof unsub === 'function') unsub(); else window.removeEventListener('scroll', onS); plates.forEach(function (p) { p.classList.add('is-on'); }); area = -1; };
+    return function () {
+      if (typeof unsub === 'function') unsub(); else window.removeEventListener('scroll', onS);
+      hall.style.height = ''; gsap.set(htrack, { clearProps: 'transform' });
+      plates.forEach(function (p) { p.classList.add('is-on'); p.onclick = null; }); area = -1;
+    };
   });
   var lensState = plates.map(function (p, i) {
     var card = $('.plate__card', p), lens = $('.lens', p);
@@ -645,9 +654,38 @@
     scrollTrigger: { trigger: vista, start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true, onRefreshInit: sizeVista } });
 
   /* ------------------------------------------------------------------ VIII. globe photo */
-  gsap.fromTo('.world__zoom', { scale: 1.26, yPercent: 2 }, { scale: 1.14, yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.world', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  ScrollTrigger.create({ trigger: '.world__photo', start: 'top 70%', once: true, onEnter: function () { $('.world').classList.add('is-live'); } });
+
+  /* pillars rise in turn, photos drift inside the arches */
+  $$('.pillar').forEach(function (p, i) {
+    var arch = $('.pillar__arch', p), img = $('img', p), cap = [$('.pillar__plinth', p), $('figcaption', p)];
+    gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (FIGMA) return;
+    var d = isMobile() ? 0 : i * .14;
+    gsap.fromTo(arch, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.out', delay: d,
+      scrollTrigger: { trigger: '.pillars', start: 'top 82%', once: true } });
+    gsap.fromTo(cap, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', delay: d + .35,
+      scrollTrigger: { trigger: '.pillars', start: 'top 82%', once: true } });
+  });
+
+  /* application sentence: inputs grow with their words */
+  $$('.apply .fld input').forEach(function (inp) {
+    var fit = function () { inp.size = Math.max(4, (inp.value || inp.placeholder || '').length + 1); };
+    inp.addEventListener('input', fit); fit(); inp._fit = fit;
+  });
+  var meas = document.createElement('span');
+  meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre';
+  document.body.appendChild(meas);
+  $$('.apply .fld select').forEach(function (sel) {
+    var fit = function () {
+      var cs = getComputedStyle(sel); meas.style.font = cs.font; meas.style.letterSpacing = cs.letterSpacing;
+      meas.textContent = sel.options[sel.selectedIndex].text;
+      sel.style.width = Math.ceil(meas.getBoundingClientRect().width + parseFloat(cs.paddingRight) + parseFloat(cs.paddingLeft) + 2) + 'px';
+    };
+    sel.addEventListener('change', fit); fit(); sel._fit = fit;
+    if (document.fonts) document.fonts.ready.then(fit);
+  });
+  window.addEventListener('resize', function () { $$('.apply .fld select').forEach(function (s) { s._fit && s._fit(); }); });
 
   /* ------------------------------------------------------------------ IX. press */
   gsap.fromTo('.sheet', { rotationX: 24, y: 90, scale: .92 }, { rotationX: 0, y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.press', start: 'top bottom', end: 'top 15%', scrub: .6 } });

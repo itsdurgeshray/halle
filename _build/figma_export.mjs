@@ -114,7 +114,7 @@ const SECTIONS = [
   { name: 'letter', sel: '.post', mode: 'flow', setup: `const L=document.querySelector('.post'); await __to(L.offsetTop + (L.offsetHeight - innerHeight) / 2); await __wait(6200);` },
   { name: 'research', sel: '.micro', mode: 'vp', setup: `const L=document.querySelector('.micro'); await __to(L.offsetTop + 2); await __wait(1600);` },
   { name: 'halle', sel: '.vista', mode: 'vp', setup: `const L=document.querySelector('.vista'); await __to(L.offsetTop + 2); await __wait(2000);` },
-  { name: 'world', sel: '.world', mode: 'flow', setup: `const L=document.querySelector('.world'); await __to(L.offsetTop); await __wait(4200);` },
+  { name: 'world', sel: '.world', mode: 'flow', setup: `const P=document.querySelector('.pillars'); await __to(P.getBoundingClientRect().top + scrollY - 200); await __wait(2600); const L=document.querySelector('.world'); await __to(L.offsetTop); await __wait(4200);` },
   { name: 'news', sel: '.press', mode: 'flow', setup: `const L=document.querySelector('.press'); await __to(L.offsetTop); await __wait(1500);` },
   { name: 'gate', sel: '.gate', mode: 'vp', setup: `const L=document.querySelector('.gate'); await __to(L.offsetTop + (L.offsetHeight - innerHeight) * .97); await __wait(1800);` },
   { name: 'footer', sel: '.foot', mode: 'flow' }
