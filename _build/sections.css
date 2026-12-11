@@ -1026,3 +1026,25 @@ html.has-canvas .portal__inscr{position:absolute;left:0;top:0;z-index:3;white-sp
 .col:not(.is-on) .col__name{font-size:clamp(17px,1.5vw,24px)}
 @media (max-width:760px){.col:not(.is-on) .col__name{font-size:34px}.col:not(.is-on) figcaption{padding-left:20px;padding-right:20px}}
 @media (max-width:760px){.col__k{flex-direction:column;align-items:center;gap:6px}.col__p{font-size:14.5px}}
+
+/* ================================================================== v11: museum hall, flush frames, picture lights, plaques */
+.hall__rail,.hall__light,.hall__item::before,.hall__item::after{display:none}
+.hall{--fh:clamp(140px,calc(100vh - 560px),400px);--fw:calc(var(--fh) * 1019 / 790);padding-top:calc(var(--fw) * .44 * .399 * .78)}
+.hall__item{width:max(var(--fw),340px)}
+.hall .plate__card{width:var(--fw)}
+.hall .plate__card,.hall__item:not(.is-on) .plate__card{filter:drop-shadow(0 18px 22px rgba(6,14,10,.42)) drop-shadow(0 3px 4px rgba(6,14,10,.35))}
+.hall__lamp{position:absolute;left:50%;top:0;width:calc(var(--fw) * .44);height:auto;transform:translate(-50%,-78%);z-index:4;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(6,14,10,.45))}
+.hall__item{position:relative}
+.hall__cap{padding-top:clamp(16px,2.6vh,28px)}
+.hall__plaque{position:relative;margin:0 auto;width:min(calc(var(--fw) * .72),100%);min-width:240px;aspect-ratio:1000/230;background:url(img/hall-plaque.webp) 0 0/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding:0 12%;filter:drop-shadow(0 4px 5px rgba(6,14,10,.45))}
+.hall .hall__t{font:600 clamp(9.5px,.82vw,12px)/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#3b2c17;text-shadow:0 1px 0 rgba(255,236,190,.55);text-align:center;margin:0}
+.hall__item:not(.is-on) .hall__cap{opacity:.6}
+.hall__p{margin-top:clamp(12px,2vh,18px)}
+@media (max-width:760px){
+  .hall{--fh:auto;--fw:80vw;padding-top:calc(80vw * .44 * .399 * .78 + 6px)}
+  .hall__item{width:80vw}
+  .hall .plate__card{width:100%}
+  .hall .hall__t{font-size:10.5px}
+  .hall__plaque{width:86%}
+}
+@media (max-width:760px){.hall__track::before{display:none}}
